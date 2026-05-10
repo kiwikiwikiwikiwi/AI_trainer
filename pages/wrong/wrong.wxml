@@ -1,0 +1,34 @@
+<view class="container">
+  <!-- 空状态 -->
+  <view wx:if="{{isEmpty}}" class="empty-state">
+    <view class="empty-icon">🎉</view>
+    <view>错题本是空的</view>
+    <view class="empty-tip">太棒了，继续保持！</view>
+  </view>
+
+  <view wx:if="{{wrongList.length > 0}}" class="btn btn-danger" style="margin: 20rpx;" bindtap="onPracticeAll">
+    练习全部错题 ({{wrongList.length}}题)
+  </view>
+
+  <!-- 按题型分组 -->
+  <view wx:for="{{groupedList}}" wx:key="type" class="group">
+    <view class="group-header">
+      <view class="tag tag-{{item.type}}">{{item.label}}</view>
+      <view class="group-count">{{item.questions.length}}题</view>
+    </view>
+
+    <view
+      wx:for="{{item.questions}}"
+      wx:key="id"
+      class="card question-item"
+      data-id="{{item.id}}"
+      bindtap="onTapQuestion"
+    >
+      <view class="q-row flex-between">
+        <view class="q-text ellipsis">{{item.question}}</view>
+        <view class="remove-btn" data-id="{{item.id}}" catchtap="onRemove">移出</view>
+      </view>
+      <view class="q-answer">答案：{{item.answer}}</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,53 @@
+<view class="container">
+  <!-- 统计区 -->
+  <view class="card stats-area">
+    <view class="stats-title">全部题目 · 答题状态</view>
+    <view class="stats-row">
+      <view class="stat-item">
+        <view class="stat-num">{{questionIds.length}}</view>
+        <view class="stat-label">总题数</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-num">{{doneCount || 0}}</view>
+        <view class="stat-label">已做</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-num" style="color: #52C41A;">{{correctCount || 0}}</view>
+        <view class="stat-label">正确</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-num" style="color: {{correctRate >= 60 ? '#52C41A' : '#FF4D4F'}};">{{correctRate}}%</view>
+        <view class="stat-label">正确率</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 图例 -->
+  <view class="legend">
+    <view class="legend-item"><view class="legend-dot dot-undone"></view>未做</view>
+    <view class="legend-item"><view class="legend-dot dot-correct"></view>正确</view>
+    <view class="legend-item"><view class="legend-dot dot-wrong"></view>错误</view>
+    <view class="legend-item"><view class="legend-dot dot-fav"></view>已收藏</view>
+  </view>
+
+  <!-- 题目网格 -->
+  <view class="grid">
+    <view
+      wx:for="{{questionStatus}}"
+      wx:key="id"
+      class="grid-cell cell-{{item.state}}"
+      data-index="{{index}}"
+      bindtap="onTapCell"
+    >
+      <view class="cell-num">{{index + 1}}</view>
+      <view wx:if="{{item.isFav}}" class="cell-fav">★</view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{questionIds.length === 0}}" class="empty-state">
+    <view class="empty-icon">📋</view>
+    <view>暂无题目数据</view>
+    <view class="empty-tip">请从首页开始练习</view>
+  </view>
+</view>

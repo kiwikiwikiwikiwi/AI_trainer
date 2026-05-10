@@ -1,0 +1,112 @@
+<view class="container">
+  <!-- 顶部信息栏 -->
+  <view class="top-bar">
+    <view class="flex-between">
+      <view class="flex-row">
+        <view class="tag {{typeClass}}">{{typeLabel}}</view>
+      </view>
+      <view class="progress-text">第{{currentIndex + 1}}题 / 共{{totalCount}}题</view>
+    </view>
+    <!-- 进度条 -->
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{(currentIndex + 1) / totalCount * 100}}%;"></view>
+    </view>
+  </view>
+
+  <!-- 题目卡片 -->
+  <view class="card question-card" wx:if="{{question}}">
+    <view class="question-header flex-between">
+      <view class="question-num">Q{{currentIndex + 1}}</view>
+      <view class="fav-btn {{isFav ? 'fav-active' : ''}}" bindtap="onToggleFav">
+        {{isFav ? '⭐' : '☆'}}
+      </view>
+    </view>
+
+    <view class="question-text">{{question.question}}</view>
+
+    <!-- 单选题选项 -->
+    <view wx:if="{{question.type === 'single'}}" class="options-list">
+      <view
+        wx:for="{{['A','B','C','D']}}"
+        wx:key="*this"
+        wx:if="{{question.options[item]}}"
+        class="option-item {{selectedAnswer === item ? 'option-selected' : ''}} {{submitted && item === question.answer ? 'option-correct' : ''}} {{submitted && selectedAnswer === item && item !== question.answer ? 'option-wrong' : ''}}"
+        data-value="{{item}}"
+        bindtap="onSingleSelect"
+      >
+        <view class="option-letter">{{item}}</view>
+        <view class="option-text">{{question.options[item]}}</view>
+        <view class="option-radio">
+          <view class="radio-circle {{selectedAnswer === item ? 'radio-checked' : ''}}">
+            <view wx:if="{{selectedAnswer === item}}" class="radio-dot"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 多选题选项 -->
+    <view wx:if="{{question.type === 'multi'}}" class="options-list">
+      <view
+        wx:for="{{['A','B','C','D','E']}}"
+        wx:key="*this"
+        wx:if="{{question.options[item]}}"
+        class="option-item {{multiSelected[item] ? 'option-selected' : ''}} {{submitted && correctOptions[item] ? 'option-correct' : ''}} {{submitted && multiSelected[item] && !correctOptions[item] ? 'option-wrong' : ''}}"
+        data-value="{{item}}"
+        bindtap="onMultiToggle"
+      >
+        <view class="option-letter">{{item}}</view>
+        <view class="option-text">{{question.options[item]}}</view>
+        <view class="option-checkbox">
+          <view class="checkbox-box {{multiSelected[item] ? 'checkbox-checked' : ''}}">
+            <view wx:if="{{multiSelected[item]}}" class="checkbox-mark">✓</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 判断题按钮 -->
+    <view wx:if="{{question.type === 'judge'}}" class="judge-options">
+      <view
+        class="judge-btn judge-correct {{judgeAnswer === '正确' ? 'judge-active' : ''}} {{submitted && '正确' === question.answer ? 'judge-correct-bg' : ''}} {{submitted && judgeAnswer === '正确' && '正确' !== question.answer ? 'judge-wrong-bg' : ''}}"
+        data-value="正确"
+        bindtap="onJudgeSelect"
+      >
+        <view class="judge-icon">○</view>
+        <view class="judge-label">正确</view>
+      </view>
+      <view
+        class="judge-btn judge-wrong {{judgeAnswer === '错误' ? 'judge-active' : ''}} {{submitted && '错误' === question.answer ? 'judge-correct-bg' : ''}} {{submitted && judgeAnswer === '错误' && '错误' !== question.answer ? 'judge-wrong-bg' : ''}}"
+        data-value="错误"
+        bindtap="onJudgeSelect"
+      >
+        <view class="judge-icon">✕</view>
+        <view class="judge-label">错误</view>
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view wx:if="{{!submitted}}" class="btn btn-primary" bindtap="onSubmit">提交答案</view>
+
+    <!-- 已提交后的解析区域 -->
+    <view wx:if="{{submitted}}" class="result-area">
+      <view class="result-header {{isCorrect ? 'result-correct' : 'result-wrong'}}">
+        {{isCorrect ? '✓ 回答正确' : '✗ 回答错误'}}
+      </view>
+      <view wx:if="{{!isCorrect}}" class="correct-answer">
+        正确答案：<text class="answer-highlight">{{question.answer}}</text>
+      </view>
+      <view wx:if="{{question.analysis}}" class="analysis-text">
+        <view class="analysis-label">解析：</view>
+        <view>{{question.analysis}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部导航栏 -->
+  <view class="bottom-nav">
+    <view class="btn btn-outline btn-nav {{isFirst ? 'btn-disabled' : ''}}" bindtap="onPrev">上一题</view>
+    <view class="btn btn-outline btn-nav" bindtap="onOverview">全览</view>
+    <view class="btn btn-warning btn-nav" bindtap="onRedoCurrent">重做</view>
+    <view class="btn btn-outline btn-nav {{isLast ? 'btn-disabled' : ''}}" bindtap="onNext">下一题</view>
+  </view>
+</view>

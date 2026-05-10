@@ -1,0 +1,90 @@
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="header-icon">🧠</view>
+    <view class="header-title">人工智能训练师三级</view>
+    <view class="header-subtitle">刷题助手</view>
+  </view>
+
+  <!-- 倒计时 -->
+  <view class="countdown-card">
+    <view class="countdown-label">⏰ 距离考试（5月30日）还有</view>
+    <view class="countdown-row">
+      <view class="countdown-num">{{countdown.days}}</view>
+      <view class="countdown-unit">天</view>
+      <view class="countdown-num">{{countdown.hours}}</view>
+      <view class="countdown-unit">小时</view>
+    </view>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="stats-card">
+    <view class="stats-section">
+      <view class="section-label">📊 今日刷题</view>
+      <view class="stats-row">
+        <view class="stat-item">
+          <view class="stat-num">{{today.done}}</view>
+          <view class="stat-label">已做</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-num" style="color: #52C41A;">{{today.correct}}</view>
+          <view class="stat-label">正确</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-num" style="color: {{todayCorrectRateColor}};">{{todayCorrectRate}}%</view>
+          <view class="stat-label">正确率</view>
+        </view>
+      </view>
+    </view>
+    <view class="stats-divider"></view>
+    <view class="stats-section">
+      <view class="section-label">📈 总进度</view>
+      <view class="progress-info flex-between">
+        <view>已做 <text class="highlight">{{total.done}}</text> / {{counts.total}} 题</view>
+        <view class="highlight">{{totalPercent}}%</view>
+      </view>
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{totalPercent}}%;"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能按钮 -->
+  <view class="menu-section">
+    <view class="menu-btn" bindtap="onSequential">
+      <view class="menu-icon">📝</view>
+      <view class="menu-text">
+        <view class="menu-title">顺序练习</view>
+        <view class="menu-desc">按题型顺序逐一练习</view>
+      </view>
+      <view class="menu-arrow">›</view>
+    </view>
+
+    <view class="menu-btn" bindtap="onFavorite">
+      <view class="menu-icon">⭐</view>
+      <view class="menu-text">
+        <view class="menu-title">收藏夹</view>
+        <view class="menu-desc">查看已收藏的题目</view>
+      </view>
+      <view class="menu-arrow">›</view>
+    </view>
+
+    <view class="menu-btn" bindtap="onWrong">
+      <view class="menu-icon">📝</view>
+      <view class="menu-text">
+        <view class="menu-title">错题本</view>
+        <view class="menu-desc">复习做错的题目</view>
+      </view>
+      <view class="menu-arrow">›</view>
+    </view>
+
+    <view class="menu-btn" bindtap="onOverview">
+      <view class="menu-icon">📋</view>
+      <view class="menu-text">
+        <view class="menu-title">题目全览</view>
+        <view class="menu-desc">查看所有题目完成状态</view>
+      </view>
+      <view class="menu-arrow">›</view>
+    </view>
+  </view>
+</view>

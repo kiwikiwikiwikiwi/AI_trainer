@@ -1,0 +1,86 @@
+.container {
+  padding-bottom: 40rpx;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 160rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-tip {
+  font-size: 24rpx;
+  color: #bbb;
+  margin-top: 10rpx;
+}
+
+.group {
+  margin: 0 20rpx 20rpx;
+}
+
+.group-header {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0 12rpx;
+}
+
+.group-count {
+  margin-left: 12rpx;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.question-item {
+  margin: 0 0 12rpx 0;
+  padding: 24rpx;
+}
+
+.q-row {
+  margin-bottom: 10rpx;
+}
+
+.q-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.6;
+}
+
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: 20rpx;
+}
+
+.remove-btn {
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  background: #fff2f0;
+  color: #FF4D4F;
+  font-size: 22rpx;
+  flex-shrink: 0;
+}
+
+.q-answer {
+  font-size: 24rpx;
+  color: #4A90D9;
+  font-weight: 500;
+}
+
+.tag-single { background: #E6F7FF; color: #1890FF; }
+.tag-multi  { background: #FFF7E6; color: #FA8C16; }
+.tag-judge  { background: #F6FFED; color: #52C41A; }
+
+.tag {
+  display: inline-block;
+  padding: 6rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+}
